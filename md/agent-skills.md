@@ -1,21 +1,22 @@
 # Building a Feature with Agent Skills
 
-An agent can build an entire feature in the time it takes to make a cup of coffee, which raises an uncomfortable question about what the engineer is there for. Three popular skill libraries offer overlapping answers:
+An agent can build an entire feature in the time it takes to make a cup of coffee, which raises an uncomfortable question about what the engineer is there for. Four popular skill libraries each offer a better way to build:
 
 - [**Matt Pocock's skills**](https://github.com/mattpocock/skills) focus on getting decisions out of the engineer's head before any code is written, and on learning from each session afterward.
 - [**Superpowers**](https://github.com/obra/superpowers), by Jesse Vincent, is a full development methodology. It plans in small steps, builds with subagents, tests first, and proves the work is done.
 - [**Impeccable**](https://github.com/pbakaus/impeccable), by Paul Bakaus, gives the agent a design vocabulary and a detector for the generic look of AI-built interfaces.
+- [**pstack**](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan, is built on one line from its README, "if you want to go fast, go deep first." A driver skill, `poteto-mode`, picks a playbook for each task and does not accept a claim the agent has not proven by running code.
 
-Each library covers the whole lifecycle to some degree, but each is strongest at a different stage. This post builds one feature using each library where it does the most good.
+No library is best at every stage. This post builds one feature with all four, using each where it is strongest.
 
-| Stage | Library | Skills |
-| --- | --- | --- |
-| Decide | Matt Pocock, Impeccable | `grilling`, `grill-with-docs`, `to-spec`, `init`, `shape` |
-| Plan | Superpowers | `writing-plans`, `using-git-worktrees` |
-| Build | Superpowers | `subagent-driven-development`, `test-driven-development` |
-| Polish the UI | Impeccable | `critique`, `audit`, `harden`, `polish` |
-| Review and ship | Superpowers, Matt Pocock | `verification-before-completion`, `requesting-code-review`, `pr` |
-| Learn | Matt Pocock | `retro` |
+| Stage           | Library                          | Skills                                                                           |
+| --------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| Decide          | Matt Pocock, Impeccable          | `grilling`, `grill-with-docs`, `to-spec`, `init`, `shape`                        |
+| Plan            | Superpowers                      | `writing-plans`, `using-git-worktrees`                                           |
+| Build           | Superpowers                      | `subagent-driven-development`, `test-driven-development`                         |
+| Polish the UI   | Impeccable                       | `critique`, `audit`, `harden`, `polish`                                          |
+| Review and ship | Superpowers, pstack, Matt Pocock | `verification-before-completion`, `requesting-code-review`, `blast-radius`, `pr` |
+| Learn           | Matt Pocock, pstack              | `retro`, `correct`                                                               |
 
 ## The feature
 
@@ -134,6 +135,8 @@ Before declaring the feature finished, the agent runs Superpowers' [`verificatio
 
 [`requesting-code-review`](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md) reviews the branch against the plan and blocks progress on critical issues. Reading the whole branch, it finds a bug no single task could show. A customer who pauses and resumes within the same billing period is charged twice, because resuming starts a new billing period instead of continuing the current one. The agent that wrote the code is the worst one to review it.
 
+pstack's [`blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) looks past the branch entirely. Its instructions say listing callers is not the job, because "the job is the breakage grep won't show you," such as a database column read by code three hops away. Here it finds the nightly invoice job, which queries `subscriptions` directly and has never heard of `paused_until`. Every paused customer would have been charged on the next run. The skill also refuses to hand back a convincing writeup on its own. It finds the one fact the change's safety depends on and proves it with a script that runs the real code, or marks it unproven.
+
 For the pull request, Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) skill adds a section worth borrowing whatever else is in use:
 
 ```md
@@ -151,6 +154,8 @@ Agents do not complain. They push through problems until the feature works, and 
 
 In this session, the agent spent ten minutes searching for the billing code, so the retro suggests one line in the agent instructions pointing to it. It also called the payment provider directly twice, which the codebase never does, so that becomes a lint rule. Pocock advises against letting the agent apply its own findings, because it ends up chasing false positives. The retro only suggests, and the engineer chooses what to keep.
 
+pstack's [`correct`](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) takes the next step for mistakes the engineer has already confirmed. It assumes every contributor is an agent that "copies the nearest example, and takes the shortest path that compiles," and makes each repeated mistake impossible rather than documented. It tries architecture first, then types, then a lint rule whose error names the fix, then a test, and writes agent instructions last, because "nothing fails when an agent skips them." Each new check must fail on a real past mistake. For the direct payment-provider calls, that means hiding the provider's client behind the billing module so the wrong import no longer compiles.
+
 ## Costs and trade-offs
 
 **Overlapping skills compete.** Several stages above have a rival skill in another library:
@@ -159,9 +164,9 @@ In this session, the agent spent ten minutes searching for the billing code, so 
 - Pocock's [`to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) cuts larger vertical slices than `writing-plans`, each sized to one context window. Small tasks suit unsupervised agents; larger tickets suit an issue tracker.
 - Pocock's [`code-review`](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) runs two parallel reviews, one against the spec and one against coding standards.
 
-Installing all three libraries without choosing means the agent may brainstorm and grill, or run two reviews. Pick one library per stage.
+Installing every library without choosing means the agent may brainstorm and grill, or run two reviews. Pick one library per stage.
 
-This matters more because the libraries trigger differently. Superpowers skills trigger automatically. A bootstrap skill tells the agent that if there is even a 1% chance a skill applies, it must invoke it. Matt Pocock's skills mostly run only when their name is typed. Automatic triggering means the process happens without anyone remembering to ask for it, but it also means Superpowers' `brainstorming` may start before anyone types `grill-with-docs`.
+This matters more because the libraries trigger differently. Superpowers skills trigger automatically. A bootstrap skill tells the agent that if there is even a 1% chance a skill applies, it must invoke it. Matt Pocock's skills mostly run only when their name is typed. pstack sits in between. Its skills run by name, but `poteto-mode` calls them as its playbooks need them. Automatic triggering means the process happens without anyone remembering to ask for it, but it also means Superpowers' `brainstorming` may start before anyone types `grill-with-docs`.
 
 **Structure can outlive its usefulness.** Process written for weaker models can box in stronger ones, such as a plan split into two-minute tasks for a change a current model could make in one pass. The one-context-window ticket and the two-to-five-minute task are rules of thumb for today's models, not constants. Pocock deletes skills once they stop earning their place, and retired one for resolving merge conflicts because "the agent works through an in-progress merge or rebase conflict without a dedicated skill." That habit applies to any library.
 
@@ -171,4 +176,4 @@ This matters more because the libraries trigger differently. Superpowers skills 
 
 ## What the engineer is for
 
-Across all three libraries, the agent writes nearly every line. What remains for the engineer are the decisions only they can make, like what happens to the packed bag, whether *skip* means *pause*, which of the critique's findings matter, and which of the retro's suggestions to keep. The skills exist to make sure those decisions get asked, rather than silently guessed.
+Across all four libraries, the agent writes nearly every line. What remains for the engineer are the decisions only they can make, like what happens to the packed bag, whether *skip* means *pause*, which of the critique's findings matter, and which of the retro's suggestions to keep. The skills exist to make sure those decisions get asked, rather than silently guessed.
