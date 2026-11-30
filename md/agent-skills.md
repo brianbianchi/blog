@@ -5,7 +5,7 @@ An agent can build an entire feature in the time it takes to make a cup of coffe
 - [**Matt Pocock's skills**](https://github.com/mattpocock/skills) focus on getting decisions out of the engineer's head before any code is written, and on learning from each session afterward.
 - [**Superpowers**](https://github.com/obra/superpowers), by Jesse Vincent, is a full development methodology. It plans in small steps, builds with subagents, tests first, and proves the work is done.
 - [**Impeccable**](https://github.com/pbakaus/impeccable), by Paul Bakaus, gives the agent a design vocabulary and a detector for the generic look of AI-built interfaces.
-- [**pstack**](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan, is built on one line from its README, "if you want to go fast, go deep first." A driver skill, `poteto-mode`, picks a playbook for each task and does not accept a claim the agent has not proven by running code.
+- [**pstack**](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan, pushes the agent to write less code and prove that it works. One entry skill, `poteto-mode`, matches each task to a playbook and calls the other skills as needed.
 
 No library is best at every stage. This post builds one feature with all four, using each where it is strongest.
 
@@ -135,7 +135,7 @@ Before declaring the feature finished, the agent runs Superpowers' [`verificatio
 
 [`requesting-code-review`](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md) reviews the branch against the plan and blocks progress on critical issues. Reading the whole branch, it finds a bug no single task could show. A customer who pauses and resumes within the same billing period is charged twice, because resuming starts a new billing period instead of continuing the current one. The agent that wrote the code is the worst one to review it.
 
-pstack's [`blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) looks past the branch entirely. Its instructions say listing callers is not the job, because "the job is the breakage grep won't show you," such as a database column read by code three hops away. Here it finds the nightly invoice job, which queries `subscriptions` directly and has never heard of `paused_until`. Every paused customer would have been charged on the next run. The skill also refuses to hand back a convincing writeup on its own. It finds the one fact the change's safety depends on and proves it with a script that runs the real code, or marks it unproven.
+pstack's README puts its philosophy in one line, "if you want to go fast, go deep first." Its [`blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) skill goes deep by looking past the branch entirely. Its instructions say listing callers is not the job, because "the job is the breakage grep won't show you," such as a database column read by code three hops away. Here it finds the nightly invoice job, which queries `subscriptions` directly and has never heard of `paused_until`. Every paused customer would have been charged on the next run. The skill also refuses to hand back a convincing writeup on its own. It finds the one fact the change's safety depends on and proves it with a script that runs the real code, or marks it unproven.
 
 For the pull request, Matt Pocock's [`pr`](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) skill adds a section worth borrowing whatever else is in use:
 
