@@ -10,7 +10,7 @@ The first friend walks up to the line, leans in between two people, reaches into
 
 The exchange reveals two ways of seeing the world. **Some people see the thing they want. Others see the thing that prevents them from getting it.**
 
-The rule is that **you can go after whatever you want, as long as you do not deny anyone else the chance to go after what they want.** Reaching past a line pushes that boundary, which is the point: the bagel cost no one their place, only the choice of which one to take. You do not have to do things the way everyone else has done them. You can break the rules. You just cannot get in the way of someone else.
+The rule is that **you can go after whatever you want, as long as you do not deny anyone else the chance to go after what they want.** Reaching past a line pushes that boundary, which is the point. The bagel cost no one their place, only the choice of which one to take. You do not have to do things the way everyone else has done them. You can break the rules. You just cannot get in the way of someone else.
 
 ## 2. Take accountability
 
@@ -36,7 +36,7 @@ That support only appears, however, if you learn to take care of others first.
 
 ## 4. Be the last to speak
 
-Nelson Mandela is widely regarded as a great leader across nations and political perspectives. He was raised by a regent of the Thembu people, and when asked how he learned to lead, he recalled watching the regent preside over tribal meetings. He remembered two things: the elders always sat in a circle, and the regent was always the last to speak.
+Nelson Mandela is widely regarded as a great leader across nations and political perspectives. He was raised by a regent of the Thembu people, and when asked how he learned to lead, he recalled watching the regent preside over tribal meetings. He remembered two things. The elders always sat in a circle, and the regent was always the last to speak.
 
 Most people are told they need to learn to listen. **The more important skill is learning to be the last to speak.** Even capable leaders often walk into a room, state the problem and their own view, and then ask for everyone else's opinion. By then it is too late.
 

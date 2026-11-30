@@ -6,7 +6,7 @@ SSH (Secure Shell) is one way to talk to a remote machine. It's encrypted, authe
 
 Password authentication is straightforward. The user enters a password, and the server checks it against its records. It works, but it is the weaker of the two common methods.
 
-Public key authentication uses a **key pair** instead: a private key that stays on the local machine, and a public key that is distributed to servers. Once the public key is placed in a server's `~/.ssh/authorized_keys`, the connection proceeds as follows:
+Public key authentication uses a **key pair** instead, made up of a private key that stays on the local machine, and a public key that is distributed to servers. Once the public key is placed in a server's `~/.ssh/authorized_keys`, the connection proceeds as follows:
 
 1. The server sends a random challenge encrypted with the public key.
 2. Only the corresponding private key can decrypt it.
@@ -104,7 +104,7 @@ Host *
     UseKeychain yes
 ```
 
-**Agent forwarding** (`ForwardAgent yes`, or the `-A` flag) allows a remote host to use the local agent to make further SSH connections, which is useful when connecting through a bastion host. This convenience carries a risk: if the remote host is compromised while forwarding is active, it can use the forwarded agent as well.
+**Agent forwarding** (`ForwardAgent yes`, or the `-A` flag) allows a remote host to use the local agent to make further SSH connections, which is useful when connecting through a bastion host. This convenience carries a risk. If the remote host is compromised while forwarding is active, it can use the forwarded agent as well.
 
 ## Common Commands
 
@@ -172,7 +172,7 @@ Port 2222
 MaxAuthTries 3
 ```
 
-Restart the service after making changes: `sudo systemctl restart sshd`
+Restart the service after making changes with `sudo systemctl restart sshd`.
 
 **fail2ban** is worth running on any server exposed to the internet. It bans an IP address after a set number of failed login attempts, reducing the impact of automated scanning against port 22.
 

@@ -15,7 +15,7 @@ DNA --(transcription)--> mRNA --(translation)--> Protein
 | 1    | Gene (segment of DNA)   | mRNA    | Transcription |
 | 2    | mRNA (aka "transcript") | Protein | Translation   |
 
-Proteins do the actual work of the cell: signaling, stimulus response, metabolism, regulation, structure.
+Proteins do the actual work of the cell, including signaling, stimulus response, metabolism, regulation, and structure.
 
 DNA being used to make a product (mRNA or protein) is also called **gene expression**. Different gene expression patterns can signal biological differences between cells (e.g. a gene expressed higher/lower in cancerous vs. healthy cells).
 
@@ -80,7 +80,7 @@ Production and degradation of both mRNA and protein are modeled as random (stoch
 
 ### One Gene, Many Proteins
 
-Useful simplification: 1 gene → 1 mRNA → 1 protein.
+A useful simplification is 1 gene → 1 mRNA → 1 protein.
 
 Not literally true. The same gene can produce multiple protein variants (**isoforms**, usually similar function) via:
 
@@ -88,7 +88,7 @@ Not literally true. The same gene can produce multiple protein variants (**isofo
 - Different transcription start/stop sites
 - Extra processing after translation
 
-Because of this simplification, biologists are often loose with naming. Example: "p53" can refer to the protein, the gene, or the mRNA - context tells you which. (Technically precise: gene = `TP53`.)
+Because of this simplification, biologists are often loose with naming. For example, "p53" can refer to the protein, the gene, or the mRNA, and context tells you which. (Technically, the gene is `TP53`.)
 
 ### Gene Regulation
 
@@ -185,16 +185,16 @@ No row ever reaches 0%. A fair coin *can* land heads 1,000 times in a row; it wo
 
 ### Worked Example
 
-1. Assume nothing unusual is going on: the coin is fair. This is the **null hypothesis**.
-2. Run the experiment: 5 flips → 5 heads, 0 tails.
-3. Ask: if the coin is fair, how likely is a result at least this extreme by chance alone?
+1. Assume nothing unusual is going on, meaning the coin is fair. This is the **null hypothesis**.
+2. Run the experiment. 5 flips → 5 heads, 0 tails.
+3. Ask how likely a result at least this extreme would be by chance alone if the coin is fair.
 
 ```
 P(5 heads) = 0.5 × 0.5 × 0.5 × 0.5 × 0.5 = 0.5^5 = 0.03125
 P(5 heads or 5 tails) = 0.5^5 × 2 = 0.0625
 ```
 
-The ×2 counts the other extreme: 5 tails would be just as surprising.
+The ×2 counts the other extreme, since 5 tails would be just as surprising.
 
 So a fair coin produces a result this lopsided 6.25% of the time. Is the coin biased? Unknown, but now the coincidence has a number.
 
@@ -210,7 +210,7 @@ Smaller p-value → bigger coincidence required to explain the result with the n
 
 ### Applied to Gene Expression
 
-Same reasoning, different coin. The dataset: lung tissue samples from patients with idiopathic pulmonary fibrosis (IPF) vs. healthy controls, with expression measurements for ~18,000 genes.
+Same reasoning, different coin. The dataset is lung tissue samples from patients with idiopathic pulmonary fibrosis (IPF) vs. healthy controls, with expression measurements for ~18,000 genes.
 
 Every gene varies randomly across samples. Suppose one gene's measurements look lower in IPF samples than in controls:
 

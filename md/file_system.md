@@ -45,7 +45,7 @@ The Linux filesystem follows the [Filesystem Hierarchy Standard (FHS)](https://e
 
 First character: `-` file, `d` directory, `l` symlink, `b` block device, `c` char device.
 
-Each permission set: `r` (4) `w` (2) `x` (1). Octal notation combines them: `rwxr-xr--` = 754.
+Each permission set: `r` (4) `w` (2) `x` (1). Octal notation combines them, so `rwxr-xr--` is 754.
 
 ```bash
 chmod 755 file           # set permissions numerically

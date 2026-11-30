@@ -29,7 +29,7 @@ Here are the results of a simulated coin, counting tails:
 | 1,000 | 0.4950         |
 | 5,000 | 0.5144         |
 
-Small experiments can land far from the expected 0.5, but larger ones tend to get closer. This is the law of large numbers: the more trials you run, the closer the experimental result tends to get to the true probability.
+Small experiments can land far from the expected 0.5, but larger ones tend to get closer. This is the law of large numbers. The more trials you run, the closer the experimental result tends to get to the true probability.
 
 ## Theoretical probability
 
@@ -351,7 +351,7 @@ Over 4 rolls, E(X) = 4 × 1/6 ≈ 0.67 threes. No single game can produce 0.67 t
 
 ## The geometric distribution
 
-The geometric distribution asks a different question: how many tries until the first success? The conditions match the binomial, except the number of tries is not fixed.
+The geometric distribution asks a different question. How many tries until the first success? The conditions match the binomial, except the number of tries is not fixed.
 
 Let X be the number of tries needed. To get the first success on try k, there must be k - 1 failures followed by one success:
 
