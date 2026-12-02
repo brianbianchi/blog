@@ -1,4 +1,4 @@
-# Understanding the Linux Filesystem
+# A Map of the Linux Filesystem
 
 The Linux filesystem follows the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard).
 

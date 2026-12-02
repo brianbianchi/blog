@@ -11,7 +11,7 @@ Check out what I've been reading on my [bookshelf](bookshelf.html). Follow my wo
 - [Anatomy of a Web Request](networks.html)
 - [Better Searching with Google Dorking](dorking.html)
 - [QR Code Formats](qr.html)
-- [Understanding the Linux Filesystem](file_system.html)
+- [A Map of the Linux Filesystem](file_system.html)
 - [Understanding ~/.ssh](ssh.html)
 - [Probability and Statistics Notes](statistics.html)
 - [Simon Sinek's Five Rules](sinek.html)
