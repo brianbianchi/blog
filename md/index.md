@@ -1,10 +1,8 @@
 # Brian
 
-I'm a software engineer who's interested in [computer vision](https://github.com/commaai/openpilot), [genetics](https://github.com/brianbianchi/notebooks/blob/master/genetics_algorithms.ipynb), mathematics and music. I'm currently working on [software for non-profits](https://www.blackbaud.com/), a [job tracking and analytics app for freelancers](https://bizbook.brian8.com/), and a mock financial portfolio tracker. Stay curious.
+I'm a software engineer (personal [GitHub](https://github.com/brianbianchi) & [LinkedIn](https://www.linkedin.com/in/bianchibrian/)) who enjoys [reading](bookshelf.html) and is interested in [computer vision](https://github.com/commaai/openpilot), [genetics](https://github.com/brianbianchi/notebooks/blob/master/genetics_algorithms.ipynb), mathematics and music. I'm currently working on [software for non-profits](https://www.blackbaud.com/), a [mock portfolio tracker](https://mockfinance.com/), and learning bioinformatics. Stay curious.
 
-Check out what I've been reading on my [bookshelf](bookshelf.html). Follow my work on [GitHub](https://github.com/brianbianchi). Connect with me on [LinkedIn](https://www.linkedin.com/in/bianchibrian/).
-
-## Writings
+## Writing
 
 - [Building a Feature with Agent Skills](agent-skills.html)
 - [Building Codebases Agents Can Be Trusted With](agent-trust.html)
@@ -13,6 +11,5 @@ Check out what I've been reading on my [bookshelf](bookshelf.html). Follow my wo
 - [QR Code Formats](qr.html)
 - [A Map of the Linux Filesystem](file_system.html)
 - [Understanding ~/.ssh](ssh.html)
-- [Probability and Statistics Notes](statistics.html)
 - [Simon Sinek's Five Rules](sinek.html)
 - [Kevin Kelly's Unsolicited Advice](advice.html)

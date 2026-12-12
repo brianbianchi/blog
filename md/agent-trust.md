@@ -1,103 +1,146 @@
 # Building Codebases Agents Can Be Trusted With
 
-In [a talk on turning slop into gold](https://youtu.be/O_zcc6Xl12g), Lauren Tan describes how their team at Cursor ships a steadily growing stream of agent-written pull requests to production, many of them merged overnight, while keeping the revert rate at about half a percent. The thesis is that the new job of a software engineer is to massively increase output while maintaining, or even improving, code quality. The key ingredient is trust. That does not mean blind trust in agents. It means an environment built so that agents do the right thing by default.
+Coding agents can now write a large share of a team's code. The hard part is no longer getting code written. It is trusting that code without reading every line.
 
-## The trust pyramid
+That trust does not come from better prompts or longer instruction files. It comes from an environment where the right thing is the easy thing and the wrong thing fails loudly.
 
-Investment in an agent's environment can be ranked in four layers, from most effort to least:
+## The core rule
 
-1. **The codebase itself.** Good API design, sound architecture, and regular refactoring.
-2. **Deterministic checks.** Lint rules, type systems, compilers, and tests.
-3. **Verification.** Runtime and formal verification that find bugs, check invariants, and confirm the agent understood the intent behind a change.
-4. **Prose.** Rules, skills, and `AGENTS.md` files for the things that genuinely require judgment.
+**When you correct an agent, make the mistake impossible instead of explaining it.**
 
-Prose comes last because it is the least enforceable. One principle ties the layers together.
+There are four ways to prevent a mistake:
 
-**Whenever an agent needs correcting, turn the correction into a deterministic check or an architectural change instead of another line in a rules file.**
+| Layer | How it works | Example |
+| --- | --- | --- |
+| Codebase | The mistake cannot be written | Only one HTTP client exists |
+| Checks | The mistake fails the build | A lint rule bans raw `fetch` |
+| Verification | The mistake is caught at runtime | A test drives the checkout flow |
+| Prose | The agent is asked to avoid it | A note in `AGENTS.md` |
 
-Repeat this enough times and there is less and less to look for in code review, until agents can merge most of their own pull requests.
+Reach for the highest layer that works. Each correction pushed up the list is one less thing to catch in review. Over time, review shrinks until agents can safely merge most of their own changes.
 
-## Layer 1: The codebase
+## 1. Make the codebase a good example
 
-Agents generate output from their input, and the codebase is one of the largest inputs they receive. Code used to arrive a few pull requests at a time. Now a single engineer directs hundreds of agents, and changes arrive in something closer to a continuous stream.
+Agents learn from the code around them. To an agent, every workaround and deprecated pattern looks like an accepted convention, and it will copy them. Bad patterns spread quickly when many agents work in parallel, so the codebase needs to show only the patterns you want repeated.
 
-In that environment, the codebase behaves like a garden. Every workaround, anti-pattern, and piece of deprecated code looks like an established convention, and the next agent will copy it. Like weeds, bad patterns spread quickly, so the goal is to keep the codebase clean enough that agents are always copying good examples.
+Three habits help.
 
-The team built Dune, an internal client framework for their Electron app (roughly "Next.js for Electron"), to encode lessons learned as constraints. Two examples stand out.
+**Wrap risky APIs in safe ones.** Some APIs take expertise to use well. Agents tend to misuse them. Suppose every feature calls `fetch` directly and handles auth, retries, and errors in its own way. An agent will pick one of those versions at random. Provide a single `apiClient` that does it correctly, and there is nothing left to get wrong.
 
-**Ban APIs that require nuance.** Anything that takes expertise to use well tends to produce slop. React's `useEffect` is the classic example. It has legitimate uses, but it is frequently misused, and agents are not good at using it correctly. The team banned it from product code and allows it only inside framework internals, which eliminates the problem categorically.
+**Let structure carry the rules.** If server code must never run in the browser, put it in `src/server/` and client code in `src/client/`, then forbid imports between them. The directory layout now explains the rule better than any document could.
 
-**Encode context in the directory structure.** A recurring bug was agents importing main-process code into the renderer process, causing long tasks and visible jank. The fix was to create two top-level directories, `electron-main` and `electron-renderer`, and forbid imports between them using a dependency graph analyzer and lint rules.
+**Keep one way to do each thing.** When old and new patterns coexist, agents cannot tell which one is preferred. Finish migrations and delete the old path.
 
-## Layer 2: Deterministic checks
+## 2. Enforce rules with checks
 
-Architectural rules only hold if something enforces them. Lint rules, type systems, and compilers do this without relying on an agent's judgment. The `useEffect` ban, for example, takes only a few lines of ESLint configuration:
+A rule that nothing enforces will eventually be broken. Lint rules, type systems, and tests enforce rules without depending on an agent's judgment.
+
+Here is the `fetch` rule from above as an ESLint config.
 
 ```js
 // eslint.config.js
 export default [
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/framework/**"],
+    ignores: ["src/api/**"],
     rules: {
-      "no-restricted-imports": ["error", {
-        paths: [{
-          name: "react",
-          importNames: ["useEffect"],
-          message: "useEffect is reserved for framework internals. Derive the value during render or use a framework hook.",
-        }],
+      "no-restricted-globals": ["error", {
+        name: "fetch",
+        message: "Use apiClient from src/api. It handles auth, retries, and errors.",
       }],
     },
   },
 ];
 ```
 
-The error message matters as much as the rule. An agent that hits this error is told what to do instead, which keeps it from inventing a new workaround.
+The error message matters as much as the rule. It tells the agent what to do instead, so the agent does not invent a new workaround.
 
-### Why a lint rule beats a comment
+Types work the same way. If user IDs and order IDs are both plain strings, an agent can pass one where the other belongs. Giving each its own type turns that mistake into a compile error.
 
-The alternative to a check is usually a comment, and agents often use Markdown and code comments as a place to justify not doing the right thing. In Cursor's VS Code-based editor, agents leaned heavily on imperative timers such as `setTimeout`, `requestAnimationFrame`, and `requestIdleCallback` as quick fixes. The timers were papering over a clash between VS Code's imperative architecture and React's declarative one. The agents wrote comments explaining why each workaround was justified, the pattern spread, and the constant creation and destruction of timers triggered frequent garbage collection and degraded the app's performance.
+```ts
+type UserId = string & { readonly brand: "UserId" };
+type OrderId = string & { readonly brand: "OrderId" };
 
-On the new Electron app built on Dune, the team banned nearly all comments. Comments go stale, humans rarely read them, and they give agents an escape hatch. Most importantly, comments are not enforceable. A comment telling the next agent not to do something cannot be trusted. A lint rule can, especially one whose error message points the agent toward the root cause instead of a workaround.
+function getOrder(id: OrderId) { /* ... */ }
 
-## Layer 3: Verification
+getOrder(user.id); // Type error
+```
 
-Code review on the team has largely shifted to reviewing verification artifacts such as videos, screenshots, diagrams, and formal proofs.
+### Why a check beats a comment
 
-**Runtime verification** gives an agent a way to run the code and use the same debugging tools a human would, such as the Chrome DevTools Protocol. Two techniques make this more effective:
+Agents often use comments to justify shortcuts. A typical example looks like this.
 
-- A **feature map**, which works like a site map of every feature in the application from the user's point of view. It gives humans and agents a shared vocabulary, so an agent does not have to guess what "the thing in the left sidebar" refers to.
-- **Custom CLIs** inside skills, so agents reuse the same tested driver every time instead of improvising one, which also reduces token usage.
+```ts
+// Wait a tick so the state has updated before reading it.
+setTimeout(() => save(form.value), 0);
+```
 
-**Formal verification** is a newer addition. The team uses [TLA+](https://lamport.azurewebsites.net/tla/tla.html) to model check major user flows, such as notifications across multiple devices and platforms, and [Lean](https://lean-lang.org/) to prove properties of algorithms, such as confirming that a custom virtualization library does not flicker or jitter. Both have already found real bugs, though neither is treated as a silver bullet.
+The comment makes the hack look deliberate. The next agent sees it, copies both the hack and the comment, and the pattern spreads. Nobody fixes the real timing bug.
 
-Property-based UI testing with Bombadil adds another layer. Tan also built a skill that renders state charts of user flows, which are easier to review alongside screenshots and videos than the code itself.
+Comments also go stale, and nothing enforces them. A lint rule that bans `setTimeout` in components, with a message pointing at the proper fix, stops the pattern for good.
 
-Verification is where most of the tokens go. Tan reports that the majority of their token usage is spent verifying work rather than generating it. None of these techniques are new. Model checking, property-based testing, and runtime verification are established tools that were often too expensive to write and maintain. Agents reduce that cost enough that it is now economical to test far more thoroughly than before.
+## 3. Verify that the code works
 
-## Layer 4: Prose
+Checks confirm that code is well formed. They cannot confirm that it does what the user wanted. Verification closes that gap.
 
-Rules, skills, and `AGENTS.md` files still have a place, but only for decisions that require judgment. A useful test is whether two reasonable reviewers could disagree about the outcome. If they could not, the decision belongs in a check.
+**Let agents run the app.** Give agents a way to start the application, use it through a browser or CLI, and capture screenshots or videos. Reviewers can then look at what the change does instead of reading every line of the diff.
 
-Deciding when to extract a shared abstraction is a good example. Sometimes three similar components should be merged, and sometimes they should stay separate. No lint rule can tell the difference, because the answer depends on whether the components are likely to change together. A rule such as "Prefer duplication until a third use case appears, and extract only when the call sites change for the same reason" gives an agent a heuristic without pretending to be a law.
+**Name your features.** Keep a feature map that lists every user-facing feature and where to find it. Agents and humans then share a vocabulary, and "the panel on the left" becomes an exact location.
 
-Prose has two weaknesses. Agents can ignore it, and they tend to over-rotate on it, treating a minor correction as a rule that can never be broken. Writing each rule as a heuristic with its reasoning attached helps an agent recognize when an exception applies.
+**Build reusable tools.** If agents verify the same flows repeatedly, write a script that drives them. Agents then reuse a tested tool instead of improvising one each time.
 
-## The skills behind the talk
+**Test properties, not just examples.** A property-based test checks a rule across many generated inputs.
 
-Tan has packaged much of this approach as [pstack](https://github.com/cursor/plugins/tree/main/pstack), a skill stack for Cursor with community ports for other harnesses. A few skills map directly onto the layers:
+```ts
+import fc from "fast-check";
 
-- `correct` finds mistakes agents keep repeating and makes each one impossible.
-- `no-comments` strips comments and turns any constraint they claim into a check.
-- `create-verification-skill` builds a project's verification skill and feature map.
-- `statechart` checks a TLA+ model and draws it as a state chart.
+test("discounts never make the total negative", () => {
+  fc.assert(
+    fc.property(fc.array(fc.integer({ min: 0, max: 100 })), (discounts) => {
+      expect(applyDiscounts(100, discounts)).toBeGreaterThanOrEqual(0);
+    }),
+  );
+});
+```
 
-pstack is prose, but these skills spend that prose building the layers above it.
+## 4. Write down only the judgment calls
 
-## Foundations before factories
+Instruction files such as `AGENTS.md` are the weakest layer. Nothing enforces them, so they should hold only the rules a tool cannot check.
 
-It is tempting to jump straight to building a "software factory" that automates everything. The talk recommends building the foundations first. Improve the codebase when correcting an agent, add a lint rule to prevent new occurrences of an anti-pattern, clean up the existing ones, and make verification strong.
+Before adding a rule to an instruction file, ask whether two experienced engineers could look at the same code and disagree about whether it follows the rule.
 
-If the inner coding loop produces slop, automating it only produces more slop, and fixing it requires throwing ever more tokens at the problem.
+- **If they could not disagree**, the rule is mechanical. Make it a lint rule, a type, or a test.
+- **If they could disagree**, the rule needs judgment. Write it down.
 
-With solid foundations, automation becomes straightforward. On Tan's team, every new release automatically spins up agents that fuzz the entire application by using it like a real user, open a fix pull request for each bug they find, and auto-merge those fixes. That only works because the codebase is good enough that pull requests tend to be good by default. Despite the higher velocity and a growing number of contributors, the app has become faster on startup, typing, and switching chats since launch.
+| Mechanical, so make it a check | Needs judgment, so write it down |
+| --- | --- |
+| Don't use moment.js | When to extract a shared component |
+| Don't import server code in the client | When a change needs a refactor first |
+| Always use `apiClient` | When a feature needs its own page |
+
+Written rules fail in two ways. Agents sometimes ignore them, and they sometimes follow them too strictly, applying a rule where it no longer makes sense. Both problems shrink when each rule includes its reason.
+
+Compare these two versions of the same rule.
+
+> Don't create shared components.
+
+> Prefer duplication until a third use case appears. Extract a shared component only when the call sites change for the same reason, because merging code that changes for different reasons couples unrelated features.
+
+The first version is a ban that the agent will apply everywhere. The second explains the goal, so the agent can tell when an exception is reasonable.
+
+## Build foundations before automation
+
+It is tempting to jump straight to fully automated pipelines where agents find bugs, fix them, and merge the fixes. That only works on top of a solid base. If the basic coding loop produces poor code, automation will produce more of it.
+
+Build the foundations first. With a clean codebase, strong checks, and good verification, changes tend to be correct by default, and automation becomes safe to add.
+
+## Summary
+
+When an agent makes a mistake, work through these questions in order.
+
+1. Can I change the code so the mistake cannot be written?
+2. Can a lint rule, type, or test catch it?
+3. Can verification catch it at runtime?
+4. If none of these work, can I write it down as a heuristic with a reason?
+
+Each answer higher on the list makes the codebase a little more trustworthy for the next agent.
