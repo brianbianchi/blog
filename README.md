@@ -6,7 +6,7 @@ A minimal static site generator that converts Markdown files to HTML and deploys
 
 1. Write posts in `md/` as Markdown files
 2. Run `convert.py` to generate HTML into `dist/`
-3. Push to `master` — GitHub Actions builds and deploys automatically
+3. Push to `master` — GitHub Actions builds and deploys
 
 ## Local development
 
