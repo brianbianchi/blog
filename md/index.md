@@ -1,6 +1,6 @@
 # Brian
 
-I'm a software engineer ([GitHub](https://github.com/brianbianchi), [LinkedIn](https://www.linkedin.com/in/bianchibrian/)) who enjoys [reading](bookshelf.html) and is interested in [computer vision](https://github.com/commaai/openpilot), [genetics](https://github.com/brianbianchi/notebooks/blob/master/genetics_algorithms.ipynb), mathematics and music. I'm currently working on [software for non-profits](https://www.blackbaud.com/), a [mock portfolio tracker](https://mockfinance.com/), and learning bioinformatics. Stay curious.
+I'm a [software engineer](https://www.linkedin.com/in/bianchibrian/) who enjoys [reading](bookshelf.html) and is interested in [software dev](https://github.com/brianbianchi), [computer vision](https://github.com/commaai/openpilot), [genetics](https://github.com/brianbianchi/notebooks/blob/master/genetics_algorithms.ipynb), mathematics and music. I'm currently working on [software for non-profits](https://www.blackbaud.com/), a [mock portfolio tracker](https://mockfinance.com/), and learning bioinformatics. Stay curious.
 
 ## Writing
 
