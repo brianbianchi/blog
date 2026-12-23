@@ -1,6 +1,6 @@
 # QR Code Formats
 
-QR codes can encode more than a website link. They can connect a device to Wi-Fi, add a calendar event, or share a contact directly through a phone's native camera app.
+QR codes can encode more than a website link. A phone's built-in camera app can use them to join a Wi-Fi network, add a calendar event, or save a contact.
 
 ## Formats
 
@@ -44,6 +44,7 @@ mailto:info@example.com?subject=Subject%20Here&body=Body%20here
 BEGIN:VCARD
 VERSION:3.0
 N:Smith;John;
+FN:John Smith
 TEL;TYPE=work,VOICE:(111) 555-1212
 EMAIL:smith.j@smithdesigns.com
 ORG:Smith Designs LLC
@@ -52,11 +53,12 @@ URL:https://www.smithdesigns.com
 END:VCARD
 ```
 
-| Field       | Required? | Description                               |
+| Field       | Required  | Description                               |
 | :---------- | :-------- | :---------------------------------------- |
 | BEGIN / END | Yes       | Start and end tags for the vCard block    |
 | VERSION     | Yes       | vCard spec version (commonly `3.0`)       |
-| N           | No        | Full name                                 |
+| N           | No        | Structured name (last;first)              |
+| FN          | Yes       | Full name as it should be displayed       |
 | TEL;TYPE    | No        | Phone numbers and types (work, home, fax) |
 | EMAIL       | No        | Email address                             |
 | ORG         | No        | Company name                              |

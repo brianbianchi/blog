@@ -40,7 +40,7 @@ Home networks use private addresses that only work inside the home. **NAT** lets
 Two small helpers run when a device joins a network:
 
 - **DHCP** hands the device an IP address, like a hotel assigning a room.
-- **ARP** finds the physical hardware address (MAC address) that goes with an IP address nearby. The device asks the room, "Who has this address?" and the owner answers. Nothing checks that the answer is true, so an attacker on the same network can lie.
+- **ARP** finds the physical hardware address (MAC address) that goes with an IP address nearby. The device asks everyone on the local network, "Who has this address?" and the owner answers. Nothing checks that the answer is true, so an attacker on the same network can lie.
 
 ## ICMP
 
@@ -78,7 +78,7 @@ Each answer comes with a **TTL**, the number of seconds it may be remembered bef
 ### Who Runs It
 
 - **ICANN** oversees the system as a whole.
-- **Registries** run each ending. Verisign runs `.com`.
+- **Registries** run each top-level domain. Verisign runs `.com`.
 - **Registrars** are the shops that sell domain names, such as Namecheap and Cloudflare.
 
 ### Common Records
@@ -122,7 +122,7 @@ TLS is the "S" in HTTPS. It lets a browser and a server talk privately, even acr
 HTTP is the language of the request itself. Over the private connection, the browser asks for the page:
 
 ```
-GET / HTTP/2
+GET / HTTP/1.1
 Host: www.google.com
 Accept: text/html
 ```
@@ -135,8 +135,8 @@ If the browser already has a saved copy, it can ask whether the page has changed
 
 Visiting `https://example.com` follows these steps:
 
-1. **DNS** turns the name into an IP address.
-2. **ARP** finds the router on the local network.
+1. **ARP** finds the router on the local network.
+2. **DNS** turns the name into an IP address.
 3. **TCP** opens a connection to the server.
 4. **TLS** makes the connection private.
 5. **HTTP** requests the page.

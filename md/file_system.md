@@ -26,9 +26,10 @@ The Linux filesystem follows the [Filesystem Hierarchy Standard (FHS)](https://e
 ├── srv        → Data served by web/FTP services
 ├── sys        → Virtual filesystem, kernel device and driver interface
 ├── tmp        → Temporary files, cleared on reboot
-├── usr        → User-installed apps, libraries, docs
+├── usr        → Apps, libraries, and docs installed by the distro
 │   ├── bin    → Most user commands live here
 │   ├── lib    → Libraries for /usr/bin
+│   ├── local  → Software installed locally by the administrator
 │   └── share  → Architecture-independent data
 └── var        → Variable data: logs (/var/log), mail, caches, spool
 ```
@@ -37,15 +38,15 @@ The Linux filesystem follows the [Filesystem Hierarchy Standard (FHS)](https://e
 
 ```
 -rwxr-xr--  1  alice  staff  4096  May 1  file.txt
- ^^^  ^^^  ^^^
- │    │    └── other: read only
- │    └─────── group: read + execute
- └──────────── owner: read + write + execute
+ └┬┘└┬┘└┬┘
+  │  │  └── other: read only
+  │  └───── group: read + execute
+  └──────── owner: read + write + execute
 ```
 
-First character: `-` file, `d` directory, `l` symlink, `b` block device, `c` char device.
+The first character is the file type. `-` is a regular file, `d` a directory, `l` a symlink, `b` a block device, and `c` a character device.
 
-Each permission set: `r` (4) `w` (2) `x` (1). Octal notation combines them, so `rwxr-xr--` is 754.
+Each permission has a numeric value, with `r` worth 4, `w` worth 2, and `x` worth 1. Adding them gives one octal digit per set, so `rwxr-xr--` is 754.
 
 ```bash
 chmod 755 file           # set permissions numerically

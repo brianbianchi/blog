@@ -171,7 +171,7 @@ pstack's [`correct`](https://github.com/cursor/plugins/blob/main/pstack/skills/c
 
 **Pick one skill per job.** Using several libraries in one stage is fine, as the review stage shows. Running two skills that do the same job is not. Several stages above have a rival in another library:
 
-- Superpowers' [`brainstorming`](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) covers the same ground as grilling, but conversationally rather than systematically.
+- Superpowers' [`brainstorming`](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) covers the same ground as `grilling`, but conversationally rather than systematically.
 - Pocock's [`to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) cuts larger vertical slices than `writing-plans`, each sized to one fresh context window. Small tasks suit subagents in one session, and larger tickets suit an issue tracker.
 - Pocock's [`code-review`](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md) runs two parallel reviews, one against the spec and one against coding standards, and overlaps with `requesting-code-review`.
 
@@ -185,4 +185,4 @@ The libraries also trigger differently. Superpowers skills trigger automatically
 
 ## What the engineer is for
 
-Across all four libraries, the agent writes nearly every line. What remains for the engineer are the decisions only they can make, like what happens to the packed bag, whether *skip* means *pause*, whether the merge is a one-way door, which of the critique's findings matter, and which of the retro's suggestions to keep. The skills exist to make sure those decisions get asked, rather than silently guessed.
+Across all four libraries, the agent writes nearly every line. What remains for the engineer are the decisions only they can make, such as what happens to the packed bag, whether *skip* means *pause*, whether the merge is a one-way door, which of the critique's findings matter, and which of the retro's suggestions to keep. The skills exist to make sure those decisions get asked rather than silently guessed.

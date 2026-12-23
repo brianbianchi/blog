@@ -1,8 +1,8 @@
 # Building Codebases Agents Can Be Trusted With
 
-Coding agents can now write a large share of a team's code. The hard part is no longer getting code written. It is trusting that code without reading every line.
+Coding agents can now write a large share of a team's code. The bottleneck has moved from writing to reviewing code.
 
-That trust does not come from better prompts or longer instruction files. It comes from an environment where the right thing is the easy thing and the wrong thing fails loudly.
+Trust in what agents produce does not come from better prompts or longer instruction files. It comes from an environment where verification is easier, because most mistakes are either impossible to write or caught automatically before anyone reviews the change.
 
 ## The core rule
 
@@ -17,7 +17,7 @@ There are four ways to prevent a mistake:
 | Verification | The mistake is caught at runtime | A test drives the checkout flow |
 | Prose | The agent is asked to avoid it | A note in `AGENTS.md` |
 
-Reach for the highest layer that works. Each correction pushed up the list is one less thing to catch in review. Over time, review shrinks until agents can safely merge most of their own changes.
+Reach for the highest layer that works. Each correction pushed up the list is one fewer thing to catch in review. Over time, review shrinks until agents can safely merge most of their own changes.
 
 ## 1. Make the codebase a good example
 

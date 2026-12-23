@@ -1,6 +1,6 @@
 # Kevin Kelly's Unsolicited Advice
 
-Kevin Kelly co-founded Wired and has spent decades writing about technology, culture, and what it means to live well. Starting on his 68th birthday, he began publishing lists of unsolicited advice. Some of it is practical. Some of it is quietly life-changing. All of it is worth sitting with.
+Kevin Kelly co-founded Wired and has spent decades writing about technology, culture, and what it means to live well. Starting on his 68th birthday, he published a list of unsolicited advice each year. Three of those lists are collected here.
 
 On his 68th birthday, he offered 68 bits of advice.
 
@@ -75,7 +75,7 @@ On his 68th birthday, he offered 68 bits of advice.
 
 ***
 
-For his 69th birthday, he offered more advice.
+On his 69th birthday, he offered 99 more.
 
 1. That thing that made you weird as a kid could make you great as an adult — if you don't lose it.
 2. If you have any doubt at all about being able to carry a load in one trip, do yourself a huge favor and make two trips.
@@ -179,7 +179,7 @@ For his 69th birthday, he offered more advice.
 
 ***
 
-On his 70th birthday, he offered advice he wished he had known.
+On his 70th birthday, he offered 103 bits of advice he wished he had known.
 
 1. About 99% of the time, the right time is right now.
 2. No one is as impressed with your possessions as you are.
@@ -287,4 +287,4 @@ On his 70th birthday, he offered advice he wished he had known.
 
 ***
 
-If you enjoyed these and want more of his advice, read his [book](https://a.co/d/07sEnfQo).
+More of his advice is collected in his book, [*Excellent Advice for Living*](https://a.co/d/07sEnfQo).

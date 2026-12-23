@@ -3,39 +3,39 @@
 Books, essays, and blogs I've read and recommend.
 
 ## Non-fiction
-- *American Kingpin* - Nick Bilton  
-- *The Anthropocene Reviewed* - John Green  
-- *The Anxious Generation* - Jonathan Haidt  
+- *American Kingpin* - Nick Bilton
+- *The Anthropocene Reviewed* - John Green
+- *The Anxious Generation* - Jonathan Haidt
 - *The Art Thief* - Michael Finkel
 - *The Autobiography of Benjamin Franklin* - Benjamin Franklin
 - *Black Edge* - Sheelah Kolhatkar
-- *The Coddling of the American Mind* - Jonathan Haidt  
-- *Code Name: Pale Horse* - Scott Payne  
+- *The Coddling of the American Mind* - Jonathan Haidt
+- *Code Name: Pale Horse* - Scott Payne
 - *The Comfort Crisis* - Michael Easter
-- *The Diary of a Young Girl* - Anne Frank  
-- *Educated* - Tara Westover  
-- *Enlightenment Now* - Steven Pinker  
-- *Escape into Meaning* - Evan Puschak  
+- *The Diary of a Young Girl* - Anne Frank
+- *Educated* - Tara Westover
+- *Enlightenment Now* - Steven Pinker
+- *Escape into Meaning* - Evan Puschak
 - *Man's Search for Meaning* - Viktor Frankl
-- *On Writing Well* - William Zinsser  
+- *On Writing Well* - William Zinsser
 - *Outliers* - Malcolm Gladwell
 - *The River of Doubt* - Candice Millard
-- *Sapiens* - Yuval Noah Harari  
+- *Sapiens* - Yuval Noah Harari
 - *Shoe Dog* - Phil Knight
-- *The Storyteller* - Dave Grohl  
+- *The Storyteller* - Dave Grohl
 - *Tribe* - Sebastian Junger
-- *Tuesdays with Morrie* - Mitch Albom  
+- *Tuesdays with Morrie* - Mitch Albom
 - *A Walk in the Woods* - Bill Bryson
 - *Why We Sleep* - Matthew Walker
 
 ## Fiction
-- *11/22/63* - Stephen King  
-- *The Alchemist* - Paulo Coelho  
+- *11/22/63* - Stephen King
+- *The Alchemist* - Paulo Coelho
 - *And Then There Were None* - Agatha Christie
-- *Don Quixote* - Miguel de Cervantes  
-- *Fahrenheit 451* - Ray Bradbury  
-- *Harry Potter (series)* - J.K. Rowling  
-- *The Hitchhiker's Guide to the Galaxy* - Douglas Adams  
+- *Don Quixote* - Miguel de Cervantes
+- *Fahrenheit 451* - Ray Bradbury
+- *Harry Potter (series)* - J.K. Rowling
+- *The Hitchhiker's Guide to the Galaxy* - Douglas Adams
 - *Jurassic Park* - Michael Crichton
 - *The Midnight Library* - Matt Haig
 - *Piranesi* - Susanna Clarke
@@ -43,7 +43,7 @@ Books, essays, and blogs I've read and recommend.
 - *Snow Crash* - Neal Stephenson
 - *The Three-Body Problem (series)* - Liu Cixin
 - *Wild Dark Shore* - Charlotte McConaghy
-- *Yellowface* - R. F. Kuang  
+- *Yellowface* - R. F. Kuang
 
 ## Essays
 - *18 Little Stories* - [Ryan Holiday](https://ryanholiday.net/18-stories/)

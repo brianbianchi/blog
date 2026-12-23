@@ -18,7 +18,7 @@ One way to find a probability is to repeat an experiment and count the results:
 P(A) = times A happened / total trials
 ```
 
-Here are the results of a simulated coin, counting tails:
+Here are the results of flipping a simulated coin and counting tails:
 
 | Flips | Share of tails |
 | ----- | -------------- |
@@ -29,7 +29,7 @@ Here are the results of a simulated coin, counting tails:
 | 1,000 | 0.4950         |
 | 5,000 | 0.5144         |
 
-Small experiments can land far from the expected 0.5, but larger ones tend to get closer. This is the law of large numbers. The more trials you run, the closer the experimental result tends to get to the true probability.
+Small experiments can land far from the expected 0.5, but larger ones tend to get closer. This is the law of large numbers. The more trials there are, the closer the experimental result tends to get to the true probability.
 
 ## Theoretical probability
 
@@ -41,12 +41,12 @@ P(A) = favorable outcomes / possible outcomes
 
 The set of all possible outcomes is called the sample space, written S (some books use Ω). For one die, S = {1, 2, 3, 4, 5, 6}.
 
-| Experiment    | Event     | Favorable | Possible | Probability |
-| ------------- | --------- | --------- | -------- | ----------- |
-| Roll a die    | Roll a 4  | 1         | 6        | 1/6         |
-| Roll a die    | Roll odd  | 3         | 6        | 1/2         |
-| Draw a card   | 7 of hearts | 1       | 52       | 1/52        |
-| Draw a card   | Any king  | 4         | 52       | 1/13        |
+| Experiment  | Event       | Favorable | Possible | Probability |
+| ----------- | ----------- | --------- | -------- | ----------- |
+| Roll a die  | Roll a 4    | 1         | 6        | 1/6         |
+| Roll a die  | Roll odd    | 3         | 6        | 1/2         |
+| Draw a card | 7 of hearts | 1         | 52       | 1/52        |
+| Draw a card | Any king    | 4         | 52       | 1/13        |
 
 The complement of an event A is the event that A does not happen. It is written Aᶜ, and some books use A' or Ā. One of the two must occur, so their probabilities add up to 1:
 
@@ -54,17 +54,17 @@ The complement of an event A is the event that A does not happen. It is written 
 P(Aᶜ) = 1 - P(A)
 ```
 
-For example, a bag holds 3 red, 2 blue, and 5 green marbles. If B is the event of drawing blue, then P(B) = 2/10 and P(Bᶜ) = 1 - 2/10 = 4/5.
+For example, a bag holds 3 red, 2 blue, and 5 green marbles. If B is the event of drawing blue, then P(B) = 2/10 = 1/5 and P(Bᶜ) = 1 - 2/10 = 4/5.
 
 ## "And" and "or"
 
 Suppose a made-up survey asks 100 people whether they like basketball and soccer:
 
-|                     | Likes soccer | Does not like soccer | Total |
-| ------------------- | ------------ | -------------------- | ----- |
-| Likes basketball    | 15           | 33                   | 48    |
-| Does not like basketball | 27      | 25                   | 52    |
-| Total               | 42           | 58                   | 100   |
+|                          | Likes soccer | Does not like soccer | Total |
+| ------------------------ | ------------ | -------------------- | ----- |
+| Likes basketball         | 15           | 33                   | 48    |
+| Does not like basketball | 27           | 25                   | 52    |
+| Total                    | 42           | 58                   | 100   |
 
 - **And** means both things are true. P(basketball and soccer) = 15/100 = 3/20.
 - **Or** means at least one is true. P(basketball or soccer) counts everyone except the 25 who like neither.
@@ -88,7 +88,7 @@ P(basketball ∪ soccer) = (48 + 42 - 15) / 100 = 75/100 = 3/4
 
 ## Conditional probability
 
-Conditional probability is the chance of B, given that A already happened. It is written P(B | A). Knowing that A happened narrows the group being considered to only the cases where A is true.
+Conditional probability is the chance of B, given that A has already happened. It is written P(B | A). Knowing that A happened narrows the group being considered to only the cases where A is true.
 
 ```
 P(B | A) = number of cases with both A and B / number of cases with A
@@ -102,7 +102,7 @@ Here is a made-up survey of 30 students:
 | Male   | 9            | 7               | 16    |
 | Total  | 19           | 11              | 30    |
 
-What is the probability a student likes school, given that the student is female? Only the Female row matters. It has 14 students, and 10 of them like school, so the answer is 10/14 = 5/7.
+What is the probability that a student likes school, given that the student is female? Only the Female row matters. It has 14 students, and 10 of them like school, so the answer is 10/14 = 5/7.
 
 Compare that with the whole group, where the probability is 19/30. The extra information changes the answer.
 
@@ -155,7 +155,7 @@ Picture 10,000 people:
 | Healthy | 495            | 9,405          | 9,900  |
 | Total   | 594            | 9,406          | 10,000 |
 
-Only the Tests positive column matters. It has 594 people, and 99 of them are sick. The theorem gives the same answer:
+Only the "Tests positive" column matters. It has 594 people, and 99 of them are sick. The theorem gives the same answer:
 
 ```
 P(sick | positive) = P(positive | sick) × P(sick) / P(positive)
@@ -254,14 +254,14 @@ Here N is the number of values. For the data set 2, 4, 4, 4, 5, 5, 7, 9, the mea
 σ = √4 = 2
 ```
 
-The variance is in squared units, such as square years. The standard deviation returns to the original units, which makes it easier to interpret.
+The variance is in squared units, such as square meters for data measured in meters. The standard deviation returns to the original units, which makes it easier to interpret.
 
 When the data is only a sample from a larger group, the sum is divided by one less than the number of values. This corrects for a sample tending to underestimate the spread of the whole group.
 
-| Data            | Number of values | Mean | Variance                  | Standard deviation |
-| --------------- | ---------------- | ---- | ------------------------- | ------------------ |
-| Whole population | N               | μ    | σ² = sum of (x - μ)² / N  | σ                  |
-| Sample          | n                | x̄    | s² = sum of (x - x̄)² / (n - 1) | s             |
+| Data             | Number of values | Mean | Variance                       | Standard deviation |
+| ---------------- | ---------------- | ---- | ------------------------------ | ------------------ |
+| Whole population | N                | μ    | σ² = sum of (x - μ)² / N       | σ                  |
+| Sample           | n                | x̄    | s² = sum of (x - x̄)² / (n - 1) | s                  |
 
 If the 8 values above were a sample, then s² = 32 / 7 ≈ 4.57 and s ≈ 2.14.
 
@@ -271,13 +271,13 @@ Die rolls and cards can be listed one by one. Height cannot, because there are i
 
 The chance of any one exact value is 0, since nobody is exactly 1.65000... meters tall. Instead, the question is the chance of landing in a range. On a probability curve, that chance equals the area under the curve over that range, and the total area is 1.
 
-The most famous of these curves is the normal distribution, or bell curve. Two numbers define it:
+The most famous of these curves is the normal distribution, or bell curve. Two numbers define it, the mean and the standard deviation:
 
-| Symbol | Name               | What it controls        |
-| ------ | ------------------ | ----------------------- |
-| μ      | Mean               | Where the center is     |
-| σ      | Standard deviation | How spread out it is    |
-| σ²     | Variance           | The standard deviation squared, another measure of spread |
+| Symbol | Name               | What it controls                          |
+| ------ | ------------------ | ----------------------------------------- |
+| μ      | Mean               | Where the center is                       |
+| σ      | Standard deviation | How spread out it is                      |
+| σ²     | Variance           | Spread, as the standard deviation squared |
 
 Every normal distribution follows the empirical rule:
 
@@ -297,7 +297,7 @@ z = (x - μ) / σ
 
 Z-tables list the share of values below a given z-score. To find the share above it, subtract from 1.
 
-Suppose lifespans in a group are normally distributed with a mean of 68 years and a standard deviation of 10. What fraction live past 76?
+Suppose lifespans in a group are normally distributed with a mean of 68 years and a standard deviation of 10 years. What fraction live past 76?
 
 ```
 z = (76 - 68) / 10 = 0.8
@@ -321,7 +321,7 @@ The binomial distribution counts the successes in a set number of tries. It appl
 - each try has two outcomes, success or failure
 - the chance of success stays the same on every try
 
-A random variable is a number determined by a chance outcome, usually named with a capital letter. Then P(X = 2) means "the probability that X equals 2."
+A random variable is a number determined by a chance outcome, usually named with a capital letter. If X is a random variable, P(X = 2) means "the probability that X equals 2."
 
 Roll a die 4 times and let X be the number of threes. What is P(X = 2)?
 
@@ -347,7 +347,7 @@ The expected value is the long-run average, written E(X):
 E(X) = n × p
 ```
 
-Over 4 rolls, E(X) = 4 × 1/6 ≈ 0.67 threes. No single game can produce 0.67 threes, but that is the average over many games.
+Over 4 rolls, E(X) = 4 × 1/6 ≈ 0.67 threes. No single set of 4 rolls can produce 0.67 threes, but that is the average over many sets.
 
 ## The geometric distribution
 
@@ -369,7 +369,7 @@ P(X = 4) = (5/6)³ × 1/6 ≈ 0.0965
 P(X < 3) = 1/6 + (5/6 × 1/6) ≈ 0.3056
 ```
 
-The expected wait is E(X) = 1 / (1/6) = 6 rolls. A simulation of 20,000 games averaged 5.98.
+The expected wait is E(X) = 1 / (1/6) = 6 rolls. A simulation of 20,000 trials averaged 5.98.
 
 | Roll of first doubles | Exact probability | Simulated |
 | --------------------- | ----------------- | --------- |
@@ -388,13 +388,13 @@ The most likely single outcome is getting doubles on the first roll, even though
 
 The central limit theorem explains why bell curves appear so often. When many independent random values from the same distribution are averaged, those averages follow an approximately normal distribution, even if the original values do not. A common rule of thumb is that 30 values are enough.
 
-One die is not bell-shaped, because each face has the same 1/6 chance. Adding a second die already changes the shape, since middle totals can be made in more ways:
+The roll of one die is not bell-shaped, because each face has the same 1/6 chance. Adding a second die already changes the shape, since middle totals can be made in more ways:
 
 | Total of 2 dice | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 | --------------- | - | - | - | - | - | - | - | - | -- | -- | -- |
 | Ways out of 36  | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3  | 2  | 1  |
 
-With more dice, the extreme averages become rarer and the values pile up around the middle. The averages of n values have the same mean as the original distribution, and a smaller spread:
+With more dice, the extreme averages become rarer and the values pile up around the middle. The averages of n values have the same mean as the original distribution but a smaller spread:
 
 ```
 mean of the averages = μ
@@ -413,7 +413,7 @@ One die has μ = 3.5 and σ ≈ 1.71. Here are 100,000 simulated averages for ea
 | 30            | 3.500                | 0.312                        | 0.312  |
 | 100           | 3.500                | 0.171                        | 0.171  |
 
-The law of large numbers says the average gets close to the mean. The central limit theorem adds how close it tends to be and what shape the results take.
+The law of large numbers says the average gets close to the mean. The central limit theorem also describes how close it tends to get and what shape the averages take.
 
 This lets z-scores answer questions about averages. What is the chance that the average of 100 die rolls is above 3.7?
 
