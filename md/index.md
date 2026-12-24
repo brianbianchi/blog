@@ -8,7 +8,7 @@ I'm a [software engineer](https://www.linkedin.com/in/bianchibrian/) who enjoys 
 :   Building a new feature using four agent skill libraries.
 
 [Building Codebases Agents Can Be Trusted With](agent-trust.html)
-:   Make agent-written code trustworthy by preventing mistakes with structure, checks, and tests.
+:   Make agent-written code trustworthy with strict verification methods.
 
 [Anatomy of a Web Request](networks.html)
 :   What happens between typing a URL and seeing the page, from DNS to TLS and HTTP.
