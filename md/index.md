@@ -5,7 +5,7 @@ I'm a [software engineer](https://www.linkedin.com/in/bianchibrian/) who enjoys 
 ## Writing
 
 [Building a Feature with Agent Skills](agent-skills.html)
-:   Building one feature with four agent skill libraries, using each where it is strongest.
+:   Building a new feature using four agent skill libraries.
 
 [Building Codebases Agents Can Be Trusted With](agent-trust.html)
 :   Make agent-written code trustworthy by preventing mistakes with structure, checks, and tests.
@@ -14,7 +14,7 @@ I'm a [software engineer](https://www.linkedin.com/in/bianchibrian/) who enjoys 
 :   What happens between typing a URL and seeing the page, from DNS to TLS and HTTP.
 
 [Better Searching with Google Dorking](dorking.html)
-:   Google search operators for more precise search results.
+:   Google search operators for more precise results.
 
 [QR Code Formats](qr.html)
 :   What a QR code can hold beyond links, such as Wi-Fi logins, contacts, and events.

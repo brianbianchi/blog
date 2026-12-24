@@ -22,6 +22,7 @@ Books, essays, and blogs I've read and recommend.
 - *The River of Doubt* - Candice Millard
 - *Sapiens* - Yuval Noah Harari
 - *Shoe Dog* - Phil Knight
+- *Six Math Essentials* - Terence Tao
 - *The Storyteller* - Dave Grohl
 - *Tribe* - Sebastian Junger
 - *Tuesdays with Morrie* - Mitch Albom
