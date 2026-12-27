@@ -72,6 +72,7 @@ Books, essays, and blogs I've read and recommend.
 - *The Pudding* - [pudding.cool](https://pudding.cool/)
 - *Read Something Great* - [readsomethinggreat.com](https://www.readsomethinggreat.com/)
 - *Sriram Krishnan* - [sriramk.com](https://sriramk.com/memos.html)
+- *Steph Smith* - [stephsmith.io](https://stephsmith.io/)
 - *Susan Rigetti* - [susanrigetti.com](https://www.susanrigetti.com/)
 - *Tiny Projects* - [tinyprojects.dev](https://tinyprojects.dev/)
 - *Wait But Why* - [waitbutwhy.com](https://waitbutwhy.com/)
